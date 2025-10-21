@@ -1,59 +1,48 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
-using PiggyBankAdmin.Services;
+using PiggyBankAdmin.Models;
+using System.Collections.Generic;
 
 namespace PiggyBankAdmin.Views.Pages
 {
     public partial class UsersPage : Page
     {
-        private readonly ApiService _apiService;
-
         public UsersPage()
         {
             InitializeComponent();
-            _apiService = new ApiService();
-            LoadUsers(); // УБРАЛ await
+            LoadUsers();
         }
 
-        private async void LoadUsers() // ИЗМЕНИЛ на async void
+        private void LoadUsers()
         {
-            var users = await _apiService.GetUsersAsync();
+            // Тестовые данные
+            var users = new List<User>
+            {
+                new User { Id = 1, Email = "admin@test.ru", Name = "Администратор", IsActive = true },
+                new User { Id = 2, Email = "user@test.ru", Name = "Тестовый пользователь", IsActive = true }
+            };
+
             UsersGrid.ItemsSource = users;
         }
 
-        private async void RefreshUsers_Click(object sender, RoutedEventArgs e)
+        private void RefreshUsers_Click(object sender, RoutedEventArgs e)
         {
-            await LoadUsers();
+            LoadUsers();
         }
 
-        private void ExportUsers_Click(object sender, RoutedEventArgs e)
+        private void AddUser_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Экспорт данных будет реализован позже",
-                          "Информация", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show("Функция добавления пользователя будет реализована позже");
         }
 
-        private void ViewUser_Click(object sender, RoutedEventArgs e)
+        private void EditUser_Click(object sender, RoutedEventArgs e)
         {
-            var button = (Button)sender;
-            var userId = (int)button.Tag;
-            MessageBox.Show($"Просмотр пользователя ID: {userId}",
-                          "Информация", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show("Функция редактирования пользователя будет реализована позже");
         }
 
-        private void BlockUser_Click(object sender, RoutedEventArgs e)
+        private void DeleteUser_Click(object sender, RoutedEventArgs e)
         {
-            var button = (Button)sender;
-            var userId = (int)button.Tag;
-
-            var result = MessageBox.Show($"Вы уверены, что хотите заблокировать пользователя ID: {userId}?",
-                                       "Подтверждение блокировки",
-                                       MessageBoxButton.YesNo, MessageBoxImage.Question);
-
-            if (result == MessageBoxResult.Yes)
-            {
-                MessageBox.Show($"Пользователь ID: {userId} заблокирован",
-                              "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
-            }
+            MessageBox.Show("Функция удаления пользователя будет реализована позже");
         }
     }
 }

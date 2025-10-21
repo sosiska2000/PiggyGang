@@ -1,62 +1,60 @@
-﻿using System.Windows.Controls;
-using PiggyBankAdmin.Services;
-using System.Linq;
+﻿using System.Windows;
+using System.Windows.Controls;
+using PiggyBankAdmin.Models;
 using System.Collections.Generic;
+using System.IO;
+using System.Text;
+using Microsoft.Win32;
+using System.Linq;
 
 namespace PiggyBankAdmin.Views.Pages
 {
     public partial class StatisticsPage : Page
     {
-        private readonly ApiService _apiService;
-
         public StatisticsPage()
         {
             InitializeComponent();
-            _apiService = new ApiService();
-            LoadStatistics(); // УБРАЛ await
+            LoadStatistics();
         }
 
-        private async void LoadStatistics() // ИЗМЕНИЛ на async void
+        private void LoadStatistics()
         {
-            var stats = await _apiService.GetStatisticsAsync();
-
-            // Преобразуем для отображения
-            var displayStats = new List<object>();
-            foreach (var s in stats)
+            // Тестовые данные
+            var users = new List<User>
             {
-                displayStats.Add(new
-                {
-                    Key = GetDisplayName(s.Key),
-                    Value = FormatValue(s.Key, s.Value)
-                });
-            }
+                new User { Id = 1, Email = "test@test.ru", Name = "Тест", IsActive = true }
+            };
 
-            StatisticsItems.ItemsSource = displayStats;
+            var transactions = new List<Transaction>
+            {
+                new Transaction { Id = 1, Amount = 50000, Type = "income" },
+                new Transaction { Id = 2, Amount = 15000, Type = "expense" }
+            };
+
+            // Обновляем карточки статистики
+            TotalUsersText.Text = users.Count.ToString();
+            TotalTransactionsText.Text = transactions.Count.ToString();
+
+            var totalIncome = transactions.Where(t => t.Type == "income").Sum(t => t.Amount);
+            var totalExpenses = transactions.Where(t => t.Type == "expense").Sum(t => t.Amount);
+
+            TotalIncomeText.Text = $"{totalIncome}₽";
+            TotalExpensesText.Text = $"{totalExpenses}₽";
         }
 
-        private string GetDisplayName(string key)
+        private void ExportUsers_Click(object sender, RoutedEventArgs e)
         {
-            switch (key)
-            {
-                case "total_users": return "Пользователей";
-                case "total_transactions": return "Транзакций";
-                case "total_income": return "Общий доход";
-                case "total_expenses": return "Общие расходы";
-                case "active_goals": return "Активных целей";
-                default: return key;
-            }
+            MessageBox.Show("Экспорт данных будет реализован после подключения API");
         }
 
-        private string FormatValue(string key, decimal value)
+        private void ExportTransactions_Click(object sender, RoutedEventArgs e)
         {
-            switch (key)
-            {
-                case "total_income":
-                case "total_expenses":
-                    return $"{value}₽";
-                default:
-                    return value.ToString();
-            }
+            MessageBox.Show("Экспорт данных будет реализован после подключения API");
+        }
+
+        private void ExportGoals_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Экспорт данных будет реализован после подключения API");
         }
     }
 }

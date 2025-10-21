@@ -1,29 +1,33 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
-using PiggyBankAdmin.Services;
+using PiggyBankAdmin.Models;
+using System.Collections.Generic;
 
 namespace PiggyBankAdmin.Views.Pages
 {
     public partial class TransactionsPage : Page
     {
-        private readonly ApiService _apiService;
-
         public TransactionsPage()
         {
             InitializeComponent();
-            _apiService = new ApiService();
-            LoadTransactions(); // УБРАЛ await
+            LoadTransactions();
         }
 
-        private async void LoadTransactions() // ИЗМЕНИЛ на async void
+        private void LoadTransactions()
         {
-            var transactions = await _apiService.GetTransactionsAsync();
+            // Тестовые данные
+            var transactions = new List<Transaction>
+            {
+                new Transaction { Id = 1, UserName = "Администратор", Amount = 50000, Description = "Зарплата", Type = "income" },
+                new Transaction { Id = 2, UserName = "Администратор", Amount = 3500, Description = "Продукты", Type = "expense" }
+            };
+
             TransactionsGrid.ItemsSource = transactions;
         }
 
-        private async void RefreshTransactions_Click(object sender, RoutedEventArgs e)
+        private void RefreshTransactions_Click(object sender, RoutedEventArgs e)
         {
-            await LoadTransactions();
+            LoadTransactions(); // УБРАЛ async
         }
     }
 }

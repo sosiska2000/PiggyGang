@@ -9,7 +9,16 @@ namespace PiggyBankAdmin.Views
         public MainWindow()
         {
             InitializeComponent();
-            ShowUsers_Click(null, null); // Показываем пользователей по умолчанию
+            UpdateUserInfo();
+            ShowUsers_Click(null, null);
+        }
+
+        private void UpdateUserInfo()
+        {
+            if (App.CurrentUser != null)
+            {
+                CurrentUserText.Text = $"{App.CurrentUser.Name} (Администратор)";
+            }
         }
 
         private void ShowUsers_Click(object sender, RoutedEventArgs e)
@@ -22,11 +31,6 @@ namespace PiggyBankAdmin.Views
             MainFrame.Navigate(new TransactionsPage());
         }
 
-        private void ShowCategories_Click(object sender, RoutedEventArgs e)
-        {
-            MainFrame.Navigate(new CategoriesPage());
-        }
-
         private void ShowGoals_Click(object sender, RoutedEventArgs e)
         {
             MainFrame.Navigate(new GoalsPage());
@@ -35,6 +39,27 @@ namespace PiggyBankAdmin.Views
         private void ShowStatistics_Click(object sender, RoutedEventArgs e)
         {
             MainFrame.Navigate(new StatisticsPage());
+        }
+
+        private void ShowAdmins_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new AdminsPage());
+        }
+
+        private void LogoutButton_Click(object sender, RoutedEventArgs e)
+        {
+            var result = MessageBox.Show("Вы уверены, что хотите выйти?", "Подтверждение выхода",
+                                       MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+            if (result == MessageBoxResult.Yes)
+            {
+                App.CurrentUser = null;
+
+                var loginWindow = new LoginWindow();
+                loginWindow.Show();
+
+                this.Close();
+            }
         }
     }
 }

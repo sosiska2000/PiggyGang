@@ -9,18 +9,19 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- Заголовок -->
-        <TextBlock Grid.Row="0" Text="Управление целями" 
-                   FontSize="18" FontWeight="Bold" Margin="0,0,0,10"
-                   Foreground="{StaticResource DarkTextBrush}"/>
+        <!-- Панель управления -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Цели" FontSize="18" FontWeight="Bold" VerticalAlignment="Center"/>
+            <Button Content="Создать цель" Click="CreateGoal_Click" Background="#88D398" Foreground="White" Margin="20,0,0,0" Padding="10,5"/>
+            <Button Content="Обновить" Click="RefreshGoals_Click" Background="#1A946F" Foreground="White" Margin="10,0,0,0" Padding="10,5"/>
+        </StackPanel>
 
         <!-- Таблица целей -->
-        <DataGrid Grid.Row="1" Name="GoalsGrid" AutoGenerateColumns="False" 
-                  Style="{StaticResource DataGridStyle}">
+        <DataGrid Grid.Row="1" Name="GoalsGrid" AutoGenerateColumns="False">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
                 <DataGridTextColumn Header="Пользователь" Binding="{Binding UserName}" Width="150"/>
-                <DataGridTextColumn Header="Название цели" Binding="{Binding Name}" Width="150"/>
+                <DataGridTextColumn Header="Название цели" Binding="{Binding Name}" Width="200"/>
                 <DataGridTextColumn Header="Целевая сумма" Binding="{Binding TargetAmount, StringFormat={}{0}₽}" Width="100"/>
                 <DataGridTextColumn Header="Текущая сумма" Binding="{Binding CurrentAmount, StringFormat={}{0}₽}" Width="100"/>
                 <DataGridTextColumn Header="Прогресс" Binding="{Binding Progress, StringFormat={}{0:F1}%}" Width="80"/>

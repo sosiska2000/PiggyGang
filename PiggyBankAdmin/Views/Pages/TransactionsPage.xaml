@@ -31,7 +31,6 @@
             <DataGrid.Columns>
                 <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
                 <DataGridTextColumn Header="Пользователь" Binding="{Binding UserName}" Width="150"/>
-                <DataGridTextColumn Header="Категория" Binding="{Binding CategoryName}" Width="120"/>
                 <DataGridTextColumn Header="Сумма" Binding="{Binding Amount, StringFormat={}{0}₽}" Width="100"/>
                 <DataGridTextColumn Header="Описание" Binding="{Binding Description}" Width="200"/>
                 <DataGridTextColumn Header="Дата" Binding="{Binding Date, StringFormat=dd.MM.yyyy}" Width="100"/>
