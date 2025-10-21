@@ -13,21 +13,22 @@
         <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
             <TextBlock Text="Управление транзакциями" 
                        FontSize="18" FontWeight="Bold"
-                       Foreground="{StaticResource DarkTextBrush}" VerticalAlignment="Center"/>
+                       VerticalAlignment="Center"/>
 
-            <ComboBox Name="FilterComboBox" Width="120" Margin="20,0,0,0">
+            <ComboBox Name="FilterComboBox" Width="120" Margin="20,0,0,0" SelectionChanged="FilterComboBox_SelectionChanged">
                 <ComboBoxItem Content="Все типы" IsSelected="True"/>
                 <ComboBoxItem Content="Доходы"/>
                 <ComboBoxItem Content="Расходы"/>
             </ComboBox>
 
             <Button Content="Обновить" Click="RefreshTransactions_Click" 
-                    Style="{StaticResource MenuButton}" Margin="10,0,0,0"/>
+                    Background="#1A946F" Foreground="White" Margin="10,0,0,0" Padding="10,5"/>
+            <Button Content="Экспорт CSV" Click="ExportTransactions_Click" 
+                    Background="#114B5F" Foreground="White" Margin="10,0,0,0" Padding="10,5"/>
         </StackPanel>
 
         <!-- Таблица транзакций -->
-        <DataGrid Grid.Row="1" Name="TransactionsGrid" AutoGenerateColumns="False" 
-                  Style="{StaticResource DataGridStyle}">
+        <DataGrid Grid.Row="1" Name="TransactionsGrid" AutoGenerateColumns="False">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
                 <DataGridTextColumn Header="Пользователь" Binding="{Binding UserName}" Width="150"/>
@@ -53,5 +54,6 @@
                 </DataGridTextColumn>
             </DataGrid.Columns>
         </DataGrid>
+
     </Grid>
 </Page>

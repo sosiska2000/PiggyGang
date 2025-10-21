@@ -29,5 +29,11 @@
                 <DataGridCheckBoxColumn Header="Выполнена" Binding="{Binding IsCompleted}" Width="70"/>
             </DataGrid.Columns>
         </DataGrid>
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Цели" FontSize="18" FontWeight="Bold" VerticalAlignment="Center"/>
+            <Button Content="Создать цель" Click="CreateGoal_Click" Background="#88D398" Foreground="White" Margin="20,0,0,0" Padding="10,5"/>
+            <Button Content="Обновить" Click="RefreshGoals_Click" Background="#1A946F" Foreground="White" Margin="10,0,0,0" Padding="10,5"/>
+            <Button Content="Экспорт CSV" Click="ExportGoals_Click" Background="#114B5F" Foreground="White" Margin="10,0,0,0" Padding="10,5"/>
+        </StackPanel>
     </Grid>
 </Page>

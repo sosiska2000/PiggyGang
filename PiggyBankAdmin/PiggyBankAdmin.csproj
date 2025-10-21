@@ -108,8 +108,8 @@
     <Compile Include="Views\Dialogs\CreateGoalDialog.xaml.cs">
       <DependentUpon>CreateGoalDialog.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Dialogs\EditCategoryDialog.xaml.cs">
-      <DependentUpon>EditCategoryDialog.xaml</DependentUpon>
+    <Compile Include="Views\Dialogs\EditUserDialog.xaml.cs">
+      <DependentUpon>EditUserDialog.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Dialogs\UserDetailsDialog.xaml.cs">
       <DependentUpon>UserDetailsDialog.xaml</DependentUpon>
@@ -143,7 +143,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\Dialogs\EditCategoryDialog.xaml">
+    <Page Include="Views\Dialogs\EditUserDialog.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

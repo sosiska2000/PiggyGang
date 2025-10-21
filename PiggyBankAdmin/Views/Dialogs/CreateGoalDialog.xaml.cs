@@ -14,6 +14,9 @@ namespace PiggyBankAdmin.Views.Dialogs
             InitializeComponent();
             Goal = new Goal();
             UserComboBox.ItemsSource = users;
+
+            // Устанавливаем дедлайн на 1 месяц вперед по умолчанию
+            DeadlineDatePicker.SelectedDate = DateTime.Now.AddMonths(1);
         }
 
         private void CreateButton_Click(object sender, RoutedEventArgs e)
