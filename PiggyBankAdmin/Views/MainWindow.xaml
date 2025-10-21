@@ -1,0 +1,69 @@
+﻿<Window x:Class="PiggyBankAdmin.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="PiggyBank Admin" Height="700" Width="1200"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource LightBackgroundBrush}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Шапка -->
+        <Border Grid.Row="0" Background="{StaticResource PrimaryDarkBrush}" Padding="15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" Text="🐷 PiggyBank Admin" 
+                          Foreground="White" FontSize="18" FontWeight="Bold"
+                          VerticalAlignment="Center"/>
+
+                <TextBlock Grid.Column="2" Text="Административная панель" 
+                          Foreground="{StaticResource LightBackgroundBrush}" 
+                          FontSize="14" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <!-- Основной контент -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Боковое меню -->
+            <Border Grid.Column="0" Background="{StaticResource PrimaryDarkBrush}" Padding="10">
+                <StackPanel>
+                    <Button Content="👥 Пользователи" Style="{StaticResource MenuButton}" 
+                            Click="ShowUsers_Click" Margin="0,5"/>
+                    <Button Content="💳 Транзакции" Style="{StaticResource MenuButton}" 
+                            Click="ShowTransactions_Click" Margin="0,5"/>
+                    <Button Content="📊 Категории" Style="{StaticResource MenuButton}" 
+                            Click="ShowCategories_Click" Margin="0,5"/>
+                    <Button Content="🎯 Цели" Style="{StaticResource MenuButton}" 
+                            Click="ShowGoals_Click" Margin="0,5"/>
+                    <Button Content="📈 Статистика" Style="{StaticResource MenuButton}" 
+                            Click="ShowStatistics_Click" Margin="0,5"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Область контента -->
+            <Frame Grid.Column="1" Name="MainFrame" NavigationUIVisibility="Hidden" 
+                   Background="White" Margin="10"/>
+        </Grid>
+
+        <!-- Подвал -->
+        <Border Grid.Row="2" Background="{StaticResource PrimaryDarkBrush}" Padding="10">
+            <TextBlock Text="PiggyBank Admin Panel © 2024" 
+                      Foreground="{StaticResource LightBackgroundBrush}" 
+                      HorizontalAlignment="Center" FontSize="12"/>
+        </Border>
+    </Grid>
+</Window>
