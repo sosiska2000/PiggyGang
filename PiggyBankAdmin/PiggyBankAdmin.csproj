@@ -94,25 +94,11 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
-    <Compile Include="Converters\AmountToColorConverter.cs" />
-    <Compile Include="Converters\BooleanToColorConverter.cs" />
-    <Compile Include="Converters\ProgressToColorConverter.cs" />
-    <Compile Include="Services\DatabaseService.cs" />
-    <Compile Include="Services\ExportService.cs" />
-    <Compile Include="ViewModels\CategoriesViewModel.cs" />
-    <Compile Include="ViewModels\GoalsViewModel.cs" />
-    <Compile Include="ViewModels\MainViewModel.cs" />
-    <Compile Include="ViewModels\StatisticsViewModel.cs" />
-    <Compile Include="ViewModels\TransactionsViewModel.cs" />
-    <Compile Include="ViewModels\UsersViewModel.cs" />
     <Compile Include="Views\Dialogs\CreateGoalDialog.xaml.cs">
       <DependentUpon>CreateGoalDialog.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Dialogs\EditUserDialog.xaml.cs">
       <DependentUpon>EditUserDialog.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Views\Dialogs\UserDetailsDialog.xaml.cs">
-      <DependentUpon>UserDetailsDialog.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\LoginWindow.xaml.cs">
       <DependentUpon>LoginWindow.xaml</DependentUpon>
@@ -144,10 +130,6 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\Dialogs\EditUserDialog.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="Views\Dialogs\UserDetailsDialog.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

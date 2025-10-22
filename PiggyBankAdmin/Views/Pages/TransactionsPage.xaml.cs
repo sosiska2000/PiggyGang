@@ -22,24 +22,72 @@ namespace PiggyBankAdmin.Views.Pages
 
         private void LoadTransactions()
         {
-            // Тестовые данные
+            // Тестовые данные с пользователями
             _allTransactions = new List<Transaction>
             {
-                new Transaction { Id = 1, UserId = 1, UserName = "Администратор", Amount = 50000,
-                                Description = "Зарплата за октябрь", Type = "income",
-                                Date = System.DateTime.Now.AddDays(-2) },
-                new Transaction { Id = 2, UserId = 1, UserName = "Администратор", Amount = 3500,
-                                Description = "Продукты в супермаркете", Type = "expense",
-                                Date = System.DateTime.Now.AddDays(-1) },
-                new Transaction { Id = 3, UserId = 2, UserName = "Тестовый пользователь", Amount = 1500,
-                                Description = "Бензин", Type = "expense",
-                                Date = System.DateTime.Now },
-                new Transaction { Id = 4, UserId = 1, UserName = "Администратор", Amount = 10000,
-                                Description = "Фриланс проект", Type = "income",
-                                Date = System.DateTime.Now.AddDays(-5) },
-                new Transaction { Id = 5, UserId = 2, UserName = "Тестовый пользователь", Amount = 2000,
-                                Description = "Кафе с друзьями", Type = "expense",
-                                Date = System.DateTime.Now.AddDays(-3) }
+                new Transaction {
+                    Id = 1,
+                    UserId = 1,
+                    UserName = "Администратор",
+                    Amount = 50000,
+                    Description = "Зарплата за октябрь",
+                    Type = "income",
+                    Date = System.DateTime.Now.AddDays(-2)
+                },
+                new Transaction {
+                    Id = 2,
+                    UserId = 1,
+                    UserName = "Администратор",
+                    Amount = 3500,
+                    Description = "Продукты в супермаркете",
+                    Type = "expense",
+                    Date = System.DateTime.Now.AddDays(-1)
+                },
+                new Transaction {
+                    Id = 3,
+                    UserId = 2,
+                    UserName = "Тестовый пользователь",
+                    Amount = 1500,
+                    Description = "Бензин",
+                    Type = "expense",
+                    Date = System.DateTime.Now
+                },
+                new Transaction {
+                    Id = 4,
+                    UserId = 1,
+                    UserName = "Администратор",
+                    Amount = 10000,
+                    Description = "Фриланс проект",
+                    Type = "income",
+                    Date = System.DateTime.Now.AddDays(-5)
+                },
+                new Transaction {
+                    Id = 5,
+                    UserId = 2,
+                    UserName = "Тестовый пользователь",
+                    Amount = 2000,
+                    Description = "Кафе с друзьями",
+                    Type = "expense",
+                    Date = System.DateTime.Now.AddDays(-3)
+                },
+                new Transaction {
+                    Id = 6,
+                    UserId = 1,
+                    UserName = "Администратор",
+                    Amount = 25000,
+                    Description = "Аванс",
+                    Type = "income",
+                    Date = System.DateTime.Now.AddDays(-7)
+                },
+                new Transaction {
+                    Id = 7,
+                    UserId = 2,
+                    UserName = "Тестовый пользователь",
+                    Amount = 5000,
+                    Description = "Одежда",
+                    Type = "expense",
+                    Date = System.DateTime.Now.AddDays(-4)
+                }
             };
 
             ApplyFilter();
@@ -88,10 +136,8 @@ namespace PiggyBankAdmin.Views.Pages
                 try
                 {
                     var csv = new StringBuilder();
-                    // Заголовок
                     csv.AppendLine("ID;ID пользователя;Пользователь;Сумма;Описание;Тип;Дата");
 
-                    // Данные
                     foreach (var transaction in _transactions)
                     {
                         csv.AppendLine($"{transaction.Id};{transaction.UserId};{transaction.UserName};" +

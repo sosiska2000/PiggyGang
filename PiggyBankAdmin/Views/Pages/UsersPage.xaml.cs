@@ -85,7 +85,23 @@ namespace PiggyBankAdmin.Views.Pages
 
             if (user != null)
             {
-                var result = MessageBox.Show($"Удалить пользователя {user.Name}?", "Подтверждение удаления",
+                // ЗАЩИТА ГЛАВНОГО АДМИНА - нельзя удалить пользователя с ID = 1
+                if (user.Id == 1)
+                {
+                    MessageBox.Show("Нельзя удалить главного администратора системы!", "Ошибка",
+                                  MessageBoxButton.OK, MessageBoxImage.Error);
+                    return;
+                }
+
+                // Нельзя удалить самого себя
+                if (App.CurrentUser != null && App.CurrentUser.Id == userId)
+                {
+                    MessageBox.Show("Вы не можете удалить свою собственную учетную запись!", "Ошибка");
+                    return;
+                }
+
+                var result = MessageBox.Show($"Удалить пользователя {user.Name}?\nEmail: {user.Email}",
+                                           "Подтверждение удаления",
                                            MessageBoxButton.YesNo, MessageBoxImage.Question);
 
                 if (result == MessageBoxResult.Yes)
